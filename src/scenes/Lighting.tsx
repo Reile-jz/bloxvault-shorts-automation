@@ -146,9 +146,8 @@ export function Lighting({
         decay={2}
       />
 
-      {/* Fog re-enabled for cloud render - atmospheric depth */
+      {/* Fog re-enabled for cloud render - atmospheric depth */}
       <fog attach="fog" args={['#2A2E3A', 5, 40]} />
-      {/* Fog disabled for GT 650M 1GB VRAM optimization */}
     </>
   );
 }
