@@ -4,16 +4,13 @@ on:
   workflow_dispatch:
     inputs:
       composition:
-        description: 'Composition ID to render (default: the-morning-everything-changed)'
+        description: 'Composition ID to render'
         default: 'the-morning-everything-changed'
-        required: false
+        required: true
 
 jobs:
   render:
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: /
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -25,8 +22,7 @@ jobs:
           cache: 'npm'
 
       - name: Install dependencies
-        run: |
-          npm ci
+        run: npm ci
 
       - name: Cache Remotion
         uses: actions/cache@v4
@@ -35,8 +31,11 @@ jobs:
           key: remotion-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
 
       - name: Render video with Remotion
+        env:
+          COMPOSITION_ID: ${{ github.event.inputs.composition }}
         run: |
-          npx remotion render "$composition" out/final.mp4 \
+          mkdir -p out
+          npx remotion render "$COMPOSITION_ID" out/final.mp4 \
             --gl=swangle \
             --crf=18 \
             --jpeg-quality=95
