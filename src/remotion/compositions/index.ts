@@ -1,0 +1,1 @@
+export { makeLastFlowerComposition } from './TheLastFlower';

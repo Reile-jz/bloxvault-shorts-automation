@@ -1,0 +1,19 @@
+# Dependencies
+node_modules/
+out/
+public/out/
+downloads/
+.env
+.env.local
+.env.*.local
+
+# Local storage
+.DS_Store
+
+# Remotion render cache
+.cache/
+tmp/
+
+# IDE files
+.vscode/
+.idea/
