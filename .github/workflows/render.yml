@@ -36,6 +36,7 @@ jobs:
           mkdir -p out
           npx remotion render "$COMPOSITION_ID" out/final.mp4 \
             --gl=swangle \
+            --chromium-options="--enable-unsafe-swiftshader" \
             --crf=18 \
             --jpeg-quality=95
 

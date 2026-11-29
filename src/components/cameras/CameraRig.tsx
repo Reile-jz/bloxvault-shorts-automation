@@ -1,4 +1,5 @@
 import React, { useRef, useMemo } from 'react';
+import { useThree } from '@react-three/fiber';
 import { interpolate } from 'remotion';
 import { ThreeCanvas } from '@remotion/three';
 import * as THREE from 'three';

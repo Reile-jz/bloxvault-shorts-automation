@@ -2,6 +2,8 @@ import React, { useMemo, useRef, useEffect } from 'react';
 import { useCurrentFrame, useVideoConfig, interpolate, spring } from 'remotion';
 import * as THREE from 'three';
 
+const bodyRef = useRef<THREE.Mesh>(null);
+
 interface ProtagonistProps {
   frame: number;
   shot1Progress: number;
