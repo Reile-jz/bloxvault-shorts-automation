@@ -3,6 +3,7 @@ import { makeMorningEverythingChangedComposition } from './src/compositions/TheM
 import { NeverTrustTheRedDoor } from './src/compositions/NeverTrustTheRedDoor/NeverTrustTheRedDoor';
 import { LastTrainAt3AM } from './src/compositions/LastTrainAt3AM/LastTrainAt3AM';
 import { LowPolyCanyonRun } from './src/compositions/LowPolyCanyonRun/LowPolyCanyonRun';
+import { SolarConvoy48 } from './src/compositions/SolarConvoy48/SolarConvoy48';
 
 registerRoot(() => (
   <>
@@ -27,6 +28,14 @@ registerRoot(() => (
       id="low-poly-canyon-run"
       component={LowPolyCanyonRun}
       durationInFrames={720}
+      fps={30}
+      width={1080}
+      height={1920}
+    />
+    <Composition
+      id="solar-convoy-48"
+      component={SolarConvoy48}
+      durationInFrames={1440}
       fps={30}
       width={1080}
       height={1920}
