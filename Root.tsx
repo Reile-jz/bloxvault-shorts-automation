@@ -1,6 +1,7 @@
 import { Composition, registerRoot } from 'remotion';
 import { makeMorningEverythingChangedComposition } from './src/compositions/TheMorningEverythingChanged';
 import { NeverTrustTheRedDoor } from './src/compositions/NeverTrustTheRedDoor/NeverTrustTheRedDoor';
+import { LastTrainAt3AM } from './src/compositions/LastTrainAt3AM/LastTrainAt3AM';
 
 registerRoot(() => (
   <>
@@ -9,6 +10,14 @@ registerRoot(() => (
       id="never-trust-the-red-door"
       component={NeverTrustTheRedDoor}
       durationInFrames={600}
+      fps={30}
+      width={1080}
+      height={1920}
+    />
+    <Composition
+      id="last-train-at-3am"
+      component={LastTrainAt3AM}
+      durationInFrames={660}
       fps={30}
       width={1080}
       height={1920}
