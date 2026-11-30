@@ -1,6 +1,4 @@
-import React, { useMemo } from 'react';
-import { useFrame } from '@react-three/fiber';
-import { interpolate, spring } from 'remotion';
+import React from 'react';
 import { Protagonist } from '../../components/characters/Protagonist';
 import { Zombie } from '../../components/characters/Zombie';
 import { Bedroom } from '../../components/environments/Bedroom';

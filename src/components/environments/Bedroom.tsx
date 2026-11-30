@@ -105,6 +105,42 @@ export function Bedroom() {
     side: THREE.DoubleSide,
   }), []);
 
+  // Side walls (shared by left and right) - memoized, reused across frames
+  const sideWallGeometry = useMemo(() => new THREE.BoxGeometry(0.1, 5, 10), []);
+
+  // Ceiling - memoized
+  const ceilingGeometry = useMemo(() => new THREE.PlaneGeometry(10, 10), []);
+  const ceilingMaterial = useMemo(() => new THREE.MeshStandardMaterial({
+    color: '#3A3A3A',
+    roughness: 0.9,
+    metalness: 0.05,
+  }), []);
+
+  // Clock face - memoized
+  const clockFaceGeometry = useMemo(() => new THREE.PlaneGeometry(0.1, 0.06), []);
+
+  // Wardrobe - memoized
+  const wardrobeGeometry = useMemo(() => new THREE.BoxGeometry(1.5, 2, 0.6), []);
+  const wardrobeMaterial = useMemo(() => new THREE.MeshStandardMaterial({
+    color: '#4A4540',
+    roughness: 0.7,
+    metalness: 0.1,
+  }), []);
+
+  // Chair - memoized
+  const chairSeatGeometry = useMemo(() => new THREE.CylinderGeometry(0.3, 0.3, 0.05, 8), []);
+  const chairSeatMaterial = useMemo(() => new THREE.MeshStandardMaterial({
+    color: '#3A3A3A',
+    roughness: 0.8,
+    metalness: 0.1,
+  }), []);
+  const chairBackGeometry = useMemo(() => new THREE.BoxGeometry(0.5, 0.5, 0.05), []);
+  const chairBackMaterial = useMemo(() => new THREE.MeshStandardMaterial({
+    color: '#4A4540',
+    roughness: 0.7,
+    metalness: 0.1,
+  }), []);
+
   return (
     <group>
       {/* Floor */}
@@ -116,12 +152,12 @@ export function Bedroom() {
       {/* Front wall (with door) */}
       <mesh geometry={wallGeometry} material={wallMaterial} receiveShadow position={[0, 2.5, 5]} />
       {/* Left wall */}
-      <mesh geometry={new THREE.BoxGeometry(0.1, 5, 10)} material={wallMaterial} receiveShadow position={[-5, 2.5, 0]} rotation={[0, Math.PI / 2, 0]} />
+      <mesh geometry={sideWallGeometry} material={wallMaterial} receiveShadow position={[-5, 2.5, 0]} rotation={[0, Math.PI / 2, 0]} />
       {/* Right wall */}
-      <mesh geometry={new THREE.BoxGeometry(0.1, 5, 10)} material={wallMaterial} receiveShadow position={[5, 2.5, 0]} rotation={[0, Math.PI / 2, 0]} />
+      <mesh geometry={sideWallGeometry} material={wallMaterial} receiveShadow position={[5, 2.5, 0]} rotation={[0, Math.PI / 2, 0]} />
 
       {/* Ceiling */}
-      <mesh geometry={new THREE.PlaneGeometry(10, 10)} material={new THREE.MeshStandardMaterial({ color: '#3A3A3A', roughness: 0.9, metalness: 0.05 })} receiveShadow position={[0, 5, 0]} rotation={[Math.PI / 2, 0, 0]} />
+      <mesh geometry={ceilingGeometry} material={ceilingMaterial} receiveShadow position={[0, 5, 0]} rotation={[Math.PI / 2, 0, 0]} />
 
       {/* Bed */}
       <group position={[-2, 0, -2]}>
@@ -140,7 +176,7 @@ export function Bedroom() {
       <group position={[1.5, 0, -2]}>
         <mesh geometry={tableGeometry} material={tableMaterial} castShadow receiveShadow position={[0, 0.3, 0]} />
         <mesh geometry={clockGeometry} material={clockBodyMaterial} castShadow position={[0, 0.64, -0.15]} />
-        <mesh geometry={new THREE.PlaneGeometry(0.1, 0.06)} material={clockFaceMaterial} position={[0, 0.64, -0.174]} />
+        <mesh geometry={clockFaceGeometry} material={clockFaceMaterial} position={[0, 0.64, -0.174]} />
       </group>
 
       {/* Window */}
@@ -159,10 +195,10 @@ export function Bedroom() {
       <mesh geometry={doorGeometry} material={doorMaterial} receiveShadow position={[0, 1.05, 4.975]} />
 
       {/* Additional furniture - wardrobe */}
-      <mesh geometry={new THREE.BoxGeometry(1.5, 2, 0.6)} material={new THREE.MeshStandardMaterial({ color: '#4A4540', roughness: 0.7, metalness: 0.1 })} castShadow receiveShadow position={[-4, 1, 3.5]} />
+      <mesh geometry={wardrobeGeometry} material={wardrobeMaterial} castShadow receiveShadow position={[-4, 1, 3.5]} />
       {/* Chair */}
-      <mesh geometry={new THREE.CylinderGeometry(0.3, 0.3, 0.05, 8)} material={new THREE.MeshStandardMaterial({ color: '#3A3A3A', roughness: 0.8, metalness: 0.1 })} castShadow receiveShadow position={[3, 0.025, 3]} />
-      <mesh geometry={new THREE.BoxGeometry(0.5, 0.5, 0.05)} material={new THREE.MeshStandardMaterial({ color: '#4A4540', roughness: 0.7, metalness: 0.1 })} castShadow receiveShadow position={[3, 0.3, 3]} />
+      <mesh geometry={chairSeatGeometry} material={chairSeatMaterial} castShadow receiveShadow position={[3, 0.025, 3]} />
+      <mesh geometry={chairBackGeometry} material={chairBackMaterial} castShadow receiveShadow position={[3, 0.3, 3]} />
     </group>
   );
 }

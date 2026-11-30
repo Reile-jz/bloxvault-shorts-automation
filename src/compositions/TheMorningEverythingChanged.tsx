@@ -1,13 +1,11 @@
 import React from 'react';
-import { Composition, useCurrentFrame, useVideoConfig, interpolate, spring } from 'remotion';
+import { Composition, useCurrentFrame, useVideoConfig, interpolate } from 'remotion';
 import { ThreeCanvas } from '@remotion/three';
 import { Scene } from '../three/scenes/Scene';
-import * as THREE from 'three';
-import { useRef } from 'react';
 
 export const TheMorningEverythingChanged: React.FC = () => {
   const frame = useCurrentFrame();
-  const { durationInFrames, fps, width, height } = useVideoConfig();
+  const { durationInFrames, width, height } = useVideoConfig();
 
   // Shot timing (30 FPS, 20 seconds = 600 frames)
   // Shot 1: 0-4s (0-119 frames) - Waking up
@@ -36,7 +34,7 @@ export const TheMorningEverythingChanged: React.FC = () => {
       width={width}
       height={height}
       camera={{ position: [0, 0, 0], fov: 45 }}
-      antialias
+      gl={{ antialias: true }}
       dpr={[1, 2]}
       shadows
     >

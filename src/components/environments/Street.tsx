@@ -1,6 +1,6 @@
 import React, { useMemo } from 'react';
 import * as THREE from 'three';
-import { random, interpolate } from 'remotion';
+import { random } from 'remotion';
 import { OverturnedCar } from '../props/OverturnedCar';
 
 export function Street() {
@@ -79,6 +79,16 @@ export function Street() {
     side: THREE.DoubleSide,
   }), []);
 
+  // Atmospheric haze - memoized so a stable instance is reused across frames
+  const hazeGeometry = useMemo(() => new THREE.PlaneGeometry(100, 100), []);
+  const hazeMaterial = useMemo(() => new THREE.MeshStandardMaterial({
+    color: '#2A2E3A',
+    transparent: true,
+    opacity: 0.08,
+    side: THREE.DoubleSide,
+    depthWrite: false,
+  }), []);
+
   // Debris positions
   const debrisPositions = useMemo(() => [
     [-2, 0.5, 2], [4, 0.3, 5], [-6, 0.7, -2], [8, 0.4, 8],
@@ -95,11 +105,6 @@ export function Street() {
   // Car positions - reduced
   const carPositions = useMemo(() => [
     [4, 0.4, -10], [-8, 0.4, -5], [10, 0.4, -15], [-12, 0.4, 10],
-  ] as const, []);
-
-  // Zombie positions for street
-  const zombiePositions = useMemo(() => [
-    [-2, 0, 8], [3, 0, 12], [-5, 0, 15], [6, 0, 10], [-8, 0, 20],
   ] as const, []);
 
   return (
@@ -137,7 +142,8 @@ export function Street() {
       {debrisPositions.slice(0, 8).map((pos, i) => (
         <mesh
           key={i}
-          geometry={debrisMaterial}
+          geometry={debrisGeometry}
+          material={debrisMaterial}
           castShadow
           receiveShadow
           position={pos}
@@ -154,14 +160,8 @@ export function Street() {
 
       {/* Atmospheric haze */}
       <mesh
-        geometry={new THREE.PlaneGeometry(100, 100)}
-        material={new THREE.MeshStandardMaterial({
-          color: '#2A2E3A',
-          transparent: true,
-          opacity: 0.08,
-          side: THREE.DoubleSide,
-          depthWrite: false,
-        })}
+        geometry={hazeGeometry}
+        material={hazeMaterial}
         position={[0, 0.01, 0]}
         rotation={[-Math.PI / 2, 0, 0]}
       />
