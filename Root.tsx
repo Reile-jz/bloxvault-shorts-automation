@@ -2,6 +2,7 @@ import { Composition, registerRoot } from 'remotion';
 import { makeMorningEverythingChangedComposition } from './src/compositions/TheMorningEverythingChanged';
 import { NeverTrustTheRedDoor } from './src/compositions/NeverTrustTheRedDoor/NeverTrustTheRedDoor';
 import { LastTrainAt3AM } from './src/compositions/LastTrainAt3AM/LastTrainAt3AM';
+import { LowPolyCanyonRun } from './src/compositions/LowPolyCanyonRun/LowPolyCanyonRun';
 
 registerRoot(() => (
   <>
@@ -18,6 +19,14 @@ registerRoot(() => (
       id="last-train-at-3am"
       component={LastTrainAt3AM}
       durationInFrames={660}
+      fps={30}
+      width={1080}
+      height={1920}
+    />
+    <Composition
+      id="low-poly-canyon-run"
+      component={LowPolyCanyonRun}
+      durationInFrames={720}
       fps={30}
       width={1080}
       height={1920}
