@@ -8,6 +8,8 @@ Deterministic Remotion + Three.js 1080p vertical short-form video pipeline.
 
 This project automates the generation of vertical shorts (9:16, 1080×1920) using **Remotion** for composition timing and **Three.js** for 3D rendering. All animation is **fully deterministic** — no `useFrame()` hooks, no `Math.random()` calls — enabling reliable cloud rendering via GitHub Actions on machines with limited VRAM (e.g., GT 650M 1GB).
 
+> **Canonical end-to-end workflow:** `knowledge/obsidian/03 - YouTube Automation/Production Systems/Video Production Workflow.md` (in the workspace knowledge vault). That note covers the full production sequence — asset inventory, transcript/EDL, caption generation, audio mix, typecheck/audit, cloud render, and QC thresholds. This README covers the repo itself.
+
 **Composition**: `the-morning-everything-changed`
 - Resolution: 1080 × 1920 (vertical / 9:16)
 - FPS: 30
@@ -104,7 +106,7 @@ gh run download -n rendered-video -D ./out
 ```
 
 The workflow:
-1. Runs on `ubuntu-latest` with Node 20
+1. Runs on `ubuntu-latest` with Node 22
 2. Caches `~/.cache/remotion`
 3. Executes: `npx remotion render "$composition" out/final.mp4 --gl=swangle --crf=18 --jpeg-quality=95`
 4. Uploads artifact `rendered-video` with 1-day retention
@@ -132,9 +134,9 @@ If you add new compositions, follow these rules to keep the pipeline determinist
    - Never remove the `--gl=swangle` flag from the render command
 
 4. **Keep `package-lock.json` in sync**
-   - Run `npm ci` (not `npm install`) in the GitHub Actions workflow
-   - Do not modify `package-lock.json` manually — let `npm ci`/`npm install` manage it
-   - The workflow uses `npm ci` to ensure reproducible installs
+   - The workflow currently runs `npm install` (verified in `.github/workflows/render.yml`); it does **not** use `npm ci`
+   - Do not modify `package-lock.json` manually — let npm manage it
+   - Switching to `npm ci` for stricter lockfile installs is a deliberate workflow change, not an incidental edit
 
 5. **Safe-zone guidelines (1080×1920 / 9:16)**
    - Vital character posing and story captions must stay inside the safe rectangle:
@@ -169,7 +171,7 @@ If you add new compositions, follow these rules to keep the pipeline determinist
 | `npm run render` | Run `remotion render` (locally — not recommended on this machine) |
 | `gh workflow run render.yml -f composition=<id>` | Trigger cloud render via GitHub Actions |
 | `gh run download -n rendered-video -D ./out` | Download the rendered MP4 artifact |
-| `npx tsc --noEmit` | Type-check (may fail due to Node.js v24 compatibility — not a code defect) |
+| `npx tsc --noEmit` | Type-check `src/` and `scripts/` (passes with 0 errors). Note: `Root.tsx` is not in `tsconfig.include` — check it explicitly after editing |
 
 ## Notes
 

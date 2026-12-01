@@ -5,6 +5,11 @@
 - **Always trigger renders via GitHub Actions**: `gh workflow run render.yml -f composition=<composition-id>`
 - **Download rendered output**: `gh run download -n rendered-video -D ./out`
 
+## ✅ Canonical Production Workflow
+- Full verified procedure: `knowledge/obsidian/03 - YouTube Automation/Production Systems/Video Production Workflow.md`
+- Follow it by default. Do not re-derive steps or re-test components it marks VERIFIED.
+- Required checks before "done": `npx tsc --noEmit`, the EDL audit, and ffprobe/audio QC on the downloaded MP4.
+
 ## ⚠️ Never Use `useFrame()` or `Math.random()` in Remotion Compositions
 - All animation must be deterministic and frame-driven via Remotion's `useCurrentFrame()`, `useVideoConfig()`, and `interpolate()`
 - No `useFrame()` hooks from `@react-three/fiber` - they cause non-deterministic renders and differ between local/cloud
@@ -13,7 +18,7 @@
 ## ✅ Render Pipeline (GitHub Actions)
 1. Trigger: `gh workflow run render.yml -f composition=<composition-id>`
    - Default composition: `the-morning-everything-changed`
-2. Job runs on `ubuntu-latest` with Node 20
+2. Job runs on `ubuntu-latest` with Node 22
 3. Installs dependencies, caches `~/.cache/remotion`
 4. Runs: `npx remotion render "<composition>" out/final.mp4 --gl=swangle --crf=18 --jpeg-quality=95`
 5. Artifact `rendered-video` uploaded with 1-day retention
