@@ -4,6 +4,13 @@ import { NeverTrustTheRedDoor } from './src/compositions/NeverTrustTheRedDoor/Ne
 import { LastTrainAt3AM } from './src/compositions/LastTrainAt3AM/LastTrainAt3AM';
 import { LowPolyCanyonRun } from './src/compositions/LowPolyCanyonRun/LowPolyCanyonRun';
 import { SolarConvoy48 } from './src/compositions/SolarConvoy48/SolarConvoy48';
+import { MetaMuse } from './src/compositions/MetaMuse/MetaMuse';
+import {
+  FPS as META_MUSE_FPS,
+  HEIGHT as META_MUSE_HEIGHT,
+  TOTAL_FRAMES as META_MUSE_FRAMES,
+  WIDTH as META_MUSE_WIDTH,
+} from './src/compositions/MetaMuse/timeline';
 
 registerRoot(() => (
   <>
@@ -39,6 +46,14 @@ registerRoot(() => (
       fps={30}
       width={1080}
       height={1920}
+    />
+    <Composition
+      id="meta-muse"
+      component={MetaMuse}
+      durationInFrames={META_MUSE_FRAMES}
+      fps={META_MUSE_FPS}
+      width={META_MUSE_WIDTH}
+      height={META_MUSE_HEIGHT}
     />
   </>
 ));
